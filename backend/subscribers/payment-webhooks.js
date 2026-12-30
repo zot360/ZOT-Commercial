@@ -1,9 +1,17 @@
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
 const processedTransactions = new Set();
 
-function verifyWebhookSignature({ processor, transactionId, signature }) {
-  // Verifier la signature webhook du processeur (secret Stripe / FedaPay / Kiapay)
-  // avant de faire confiance au statut et aux champs transmis.
-  return Boolean(signature);
+export function verifyWebhookSignature({ processor, transactionId, signature, payload, secret }) {
+  // Verification cryptographique HMAC-SHA256 de la signature webhook du
+  // processeur (Stripe, FedaPay, Kiapay) avant de faire confiance aux
+  // champs transmis. Recalcule la signature attendue et la compare en temps
+  // constant. Rejecte tout webhook sans signature valide ou sans secret.
+  if (!signature || !secret || payload === undefined) {
+    return false;
+  }
+  const expected = createHmac('sha256', secret).update(payload).digest('hex');
+  return timingSafeEqual(Buffer.from(signature), Buffer.from(expected));
 }
 
 export class PaymentWebhooksSubscriber {
@@ -11,9 +19,9 @@ export class PaymentWebhooksSubscriber {
     this.sellerSubscriptionService = sellerSubscriptionService;
   }
 
-  async handleWebhook({ processor, transactionId, sellerId, planId, status, signature }) {
+  async handleWebhook({ processor, transactionId, sellerId, planId, status, signature, payload, secret }) {
     // Verification de la signature du processeur : rejeter les webhooks usurpes.
-    if (!verifyWebhookSignature({ processor, transactionId, signature })) {
+    if (!verifyWebhookSignature({ processor, transactionId, signature, payload, secret })) {
       return { status: 'ignored', reason: 'invalid signature' };
     }
 

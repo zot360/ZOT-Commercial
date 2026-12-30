@@ -1,5 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
+import { verifyWebhookSignature } from '../backend/subscribers/payment-webhooks.js';
+import { createHmac } from 'node:crypto';
 
 function testPaymentServicesExist() {
   for (const file of ['payment-stripe', 'payment-paypal', 'payment-fedapay', 'payment-kiapay']) {
@@ -45,6 +47,23 @@ function testWebhookVerifiesSignature() {
     'le webhook doit verifier la signature du processeur avant de traiter'
   );
 }
+
+function testWebhookSignatureRejectsInvalid() {
+  const payload = JSON.stringify({ transactionId: 'txn_1', amount: 1000 });
+  const secret = 'whsec_test_secret';
+  const validSignature = createHmac('sha256', secret).update(payload).digest('hex');
+  const result = verifyWebhookSignature({ processor: 'stripe', transactionId: 'txn_1', signature: validSignature, payload, secret });
+  assert(result === true, 'une signature HMAC valide doit etre acceptee');
+
+  const invalidSignature = '0000000000000000000000000000000000000000000000000000000000000000';
+  const badResult = verifyWebhookSignature({ processor: 'stripe', transactionId: 'txn_1', signature: invalidSignature, payload, secret });
+  assert(badResult === false, 'une signature invalide doit etre refusee');
+
+  const noSecret = verifyWebhookSignature({ processor: 'stripe', transactionId: 'txn_1', signature: validSignature, payload, secret: undefined });
+  assert(noSecret === false, 'sans secret la verification doit echouer');
+}
+
+testWebhookSignatureRejectsInvalid();
 
 testPaymentServicesExist();
 testWebhooksSubscriberExists();
