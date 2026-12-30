@@ -1,0 +1,26 @@
+name: Release Play Store
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install EAS CLI
+        run: npm install -g eas-cli
+      - name: Build Android (APK)
+        run: eas build --platform android --profile production --non-interactive
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      - name: Publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zot-commercial-android
+          path: '**/*.apk'
