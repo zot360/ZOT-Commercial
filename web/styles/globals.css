@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --zot-primary: 240 70% 50%;
+    --zot-dark: 15 15% 10%;
+    --zot-bg: 0 0% 98%;
+  }
+
+  [data-theme='dark'] {
+    --zot-dark: 0 0% 95%;
+    --zot-bg: 15 15% 10%;
+  }
+
+  body {
+    background-color: hsl(var(--zot-bg));
+    color: hsl(var(--zot-dark));
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
+
+.zot-animate-fade {
+  animation: zotFadeIn 0.4s ease-in-out;
+}
+
+@keyframes zotFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
