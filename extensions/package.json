@@ -1,0 +1,9 @@
+{
+  "name": "@zot-commercial/extensions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Système d'extensions installables pour ZOT-Commercial",
+  "scripts": {
+    "test": "echo \"No tests yet\" && exit 0"
+  }
+}

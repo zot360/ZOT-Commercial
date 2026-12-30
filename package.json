@@ -1,0 +1,16 @@
+{
+  "name": "zot-commercial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web",
+    "mobile",
+    "backend",
+    "extensions"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "test": "node tests/scaffold.test.js"
+  }
+}

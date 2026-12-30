@@ -1,0 +1,13 @@
+{
+  "name": "@zot-commercial/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "develop": "medusa develop",
+    "start": "medusa start"
+  },
+  "dependencies": {
+    "@medusajs/medusa": "^2.0.0",
+    "pg": "^8.11.0"
+  }
+}
