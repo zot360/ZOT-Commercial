@@ -38,6 +38,14 @@ function testWebhookActivatesSubscription() {
   assert(src.includes('SellerSubscription') || src.includes('subscription'), 'le webhook doit activer l\'abonnement vendeur');
 }
 
+function testWebhookVerifiesSignature() {
+  const src = readFileSync('backend/subscribers/payment-webhooks.js', 'utf8');
+  assert(
+    src.includes('signature') || src.includes('verify') || src.includes('secret'),
+    'le webhook doit verifier la signature du processeur avant de traiter'
+  );
+}
+
 testPaymentServicesExist();
 testWebhooksSubscriberExists();
 testStripeCreatesCheckoutSession();
@@ -45,4 +53,5 @@ testPayPalCreatesOrder();
 testFedapayCreatesTransaction();
 testKiapayCreatesPayment();
 testWebhookActivatesSubscription();
+testWebhookVerifiesSignature();
 console.log('Tous les tests de paiement passent.');

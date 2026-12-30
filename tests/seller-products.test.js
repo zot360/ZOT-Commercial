@@ -35,9 +35,20 @@ function testRejectsUnpaidSeller() {
   );
 }
 
+function testProductsMutationScopedToSeller() {
+  const src = readFileSync('backend/api/seller-products.js', 'utf8');
+  assert(
+    src.includes('sellerId') &&
+    (src.includes('updateProduct(req.params.id, sellerId') ||
+      src.includes('deleteProduct(req.params.id, sellerId')),
+    'la modification/suppression de produit doit etre scopee au vendeur authentifie (sellerId)'
+  );
+}
+
 testProductModelExists();
 testSellerProductsApiExists();
 testSellerStorefrontComponentExists();
 testSellerPublicPageExists();
 testRejectsUnpaidSeller();
+testProductsMutationScopedToSeller();
 console.log('Tous les tests de vitrines vendeurs passent.');

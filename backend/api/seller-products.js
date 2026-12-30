@@ -28,7 +28,7 @@ export default function sellerProductsRoutes({ productService, sellerService }) 
     if (!seller || seller.subscriptionStatus !== 'active') {
       return res.status(403).json({ error: 'Abonnement vendeur inactif' });
     }
-    const product = await productService.updateProduct(req.params.id, req.body);
+    const product = await productService.updateProduct(req.params.id, sellerId, req.body);
     return res.json({ product });
   });
 
@@ -39,7 +39,7 @@ export default function sellerProductsRoutes({ productService, sellerService }) 
     if (!seller || seller.subscriptionStatus !== 'active') {
       return res.status(403).json({ error: 'Abonnement vendeur inactif' });
     }
-    await productService.deleteProduct(req.params.id);
+    await productService.deleteProduct(req.params.id, sellerId);
     return res.status(204).send();
   });
 

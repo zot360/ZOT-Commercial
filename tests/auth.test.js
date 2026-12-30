@@ -39,10 +39,19 @@ function testAuthLoginPathMatchesFrontends() {
   assert(src.includes('/api/auth/login'), 'le login acheteur doit exposer /api/auth/login (cohérence web et mobile)');
 }
 
+function testSellerRegistrationRequiresAuthentication() {
+  const src = readFileSync('backend/api/auth.js', 'utf8');
+  assert(
+    src.includes('requireAuth') || src.includes('401') || src.includes('unauthorized') || src.includes('non authentifie'),
+    'l inscription vendeur doit verifier l authentification du demandeur avant de creer un profil'
+  );
+}
+
 testBackendAuthRoutesExist();
 testWebAuthExports();
 testMobileAuthExports();
 testSellerRegistrationSetsPendingPayment();
 testCustomerLoginReturnsSession();
 testAuthLoginPathMatchesFrontends();
+testSellerRegistrationRequiresAuthentication();
 console.log('Tous les tests d\'authentification passent.');

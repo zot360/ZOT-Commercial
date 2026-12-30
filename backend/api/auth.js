@@ -3,8 +3,16 @@ import { Router } from 'express';
 export default function authRoutes({ sellerService, customerService }) {
   const router = new Router();
 
+  // Vérifie que le demandeur est authentifié avant toute opération sensible.
+  function requireAuth(req, res, next) {
+    if (!req.user) {
+      return res.status(401).json({ error: 'Non authentifié' });
+    }
+    next();
+  }
+
   // Inscription vendeur : crée le profil vendeur avec statut en attente de paiement
-  router.post('/admin/sellers/register', async (req, res) => {
+  router.post('/admin/sellers/register', requireAuth, async (req, res) => {
     const { email, storeName, subscriptionPlanId } = req.body;
     const seller = await sellerService.createSeller({
       email,
