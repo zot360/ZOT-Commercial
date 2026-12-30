@@ -34,9 +34,15 @@ function testCustomerLoginReturnsSession() {
   assert(src.includes('session') || src.includes('token') || src.includes('jwt'), 'le login acheteur doit gérer une session/token');
 }
 
+function testAuthLoginPathMatchesFrontends() {
+  const src = readFileSync('backend/api/auth.js', 'utf8');
+  assert(src.includes('/api/auth/login'), 'le login acheteur doit exposer /api/auth/login (cohérence web et mobile)');
+}
+
 testBackendAuthRoutesExist();
 testWebAuthExports();
 testMobileAuthExports();
 testSellerRegistrationSetsPendingPayment();
 testCustomerLoginReturnsSession();
+testAuthLoginPathMatchesFrontends();
 console.log('Tous les tests d\'authentification passent.');

@@ -41,6 +41,12 @@ function testHomePageShowsProducts() {
   assert(src.includes('product') || src.includes('Product'), 'la page d\'accueil doit afficher des produits');
 }
 
+function testLayoutHasHeadAndBody() {
+  const src = readFileSync('web/app/layout.tsx', 'utf8');
+  assert(src.includes('<head>'), 'le layout RootLayout doit definir un <head>');
+  assert(src.includes('<body>'), 'le layout RootLayout doit definir un <body>');
+}
+
 testLayoutExists();
 testHomePageExists();
 testProductCardExists();
@@ -49,4 +55,5 @@ testNavbarExists();
 testFooterExists();
 testGlobalsCssHasDarkMode();
 testHomePageShowsProducts();
+testLayoutHasHeadAndBody();
 console.log('Tous les tests de front web passent.');

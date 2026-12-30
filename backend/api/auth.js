@@ -16,7 +16,7 @@ export default function authRoutes({ sellerService, customerService }) {
   });
 
   // Connexion acheteur : renvoie une session / token
-  router.post('/store/customers/login', async (req, res) => {
+  router.post('/api/auth/login', async (req, res) => {
     const { email, password } = req.body;
     const customer = await customerService.authenticate(email, password);
     const token = await customerService.generateSessionToken(customer.id);

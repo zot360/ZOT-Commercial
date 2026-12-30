@@ -6,6 +6,7 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" data-theme="light">
+      <head></head>
       <body>{children}</body>
     </html>
   );
